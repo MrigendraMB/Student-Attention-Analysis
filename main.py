@@ -20,3 +20,106 @@ cap = cv2.VideoCapture(video_path)
 
 fps = cap.get(cv2.CAP_PROP_FPS)
 frame_interval = int(fps / 4)  # ~4 frames per second
+
+# -------------------------------
+# Video Writer (for saving output)
+# -------------------------------
+frame_width = int(cap.get(3))
+frame_height = int(cap.get(4))
+
+output_fps = 4
+
+out = cv2 .VideoWriter(
+  "output.mp4",
+  cv2.VideoWriter_fourcc(*'mp4v'),
+  output_fps,
+  (frame_width, frame_height)
+)
+
+frame_count = 0
+
+# -------------------------------
+# Main Loop
+# -------------------------------
+while cap.isOpened():
+    ret, frame = cap.read()
+    if not ret:
+        break
+
+    frame_count += 1
+
+    # Skip frames
+    if frame_count % frame_interval != 0:
+        continue
+
+    # Convert to RGB (MediaPipe needs this)
+    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
+    # Process frame
+    results = face_mesh.process(rgb_frame)
+
+    faces_data = []
+
+    if results.multi_face_landmarks:
+        for face_landmarks in results.multi_face_landmarks:
+            h, w, _ = frame.shape
+
+            # Get nose tip (landmark 1) for sorting
+            nose = face_landmarks.landmark[1]
+            x = int(nose.x * w)
+            y = int(nose.y * h)
+
+            faces_data.append({
+                "landmarks": face_landmarks,
+                "x": x,
+                "y": y
+            })
+
+        # -------------------------------
+        # Sort faces LEFT → RIGHT
+        # -------------------------------
+        faces_data = sorted(faces_data, key=lambda f: f["x"])
+
+        # -------------------------------
+        # Assign Student IDs
+        # -------------------------------
+        for i, face in enumerate(faces_data):
+            student_id = f"Student {i+1}"
+
+            x = face["x"]
+            y = face["y"]
+
+            # Draw circle on nose
+            cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
+
+            # Label student
+            cv2.putText(
+                frame,
+                student_id,
+                (x - 50, y - 20),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                (0, 255, 0),
+                2
+            )
+
+    # -------------------------------
+    # Show live
+    # -------------------------------
+    cv2.imshow("Attention Analysis", frame)
+
+    # -------------------------------
+    # Save frame
+    # -------------------------------
+    out.write(frame)
+
+    # Exit on 'q'
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+# -------------------------------
+# Cleanup
+# -------------------------------
+cap.release()
+out.release()
+cv2.destroyAllWindows()
