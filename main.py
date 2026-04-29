@@ -93,7 +93,7 @@ def get_head_pose(face_landmarks, image_w, image_h):
     angles, _, _, _, _, _ = cv2.RQDecomp3x3(rmat)
 
     pitch, yaw, roll = angles
-    
+
     # Fix pitch range
     if pitch > 90:
         pitch = pitch - 180
@@ -151,20 +151,39 @@ while cap.isOpened():
         # -------------------------------
         for i, face in enumerate(faces_data):
             student_id = f"Student {i+1}"
+            student_index = i + 1
 
             x = face["x"]
             y = face["y"]
 
             # -------------------------------
-            # 🧠 Head Pose Estimation HERE
+            # Head Pose Estimation
             # -------------------------------
             h, w, _ = frame.shape
             yaw, pitch, roll = get_head_pose(face["landmarks"], w, h)
 
+            # -------------------------------
+            # SMOOTHING
+            # -------------------------------
+            # Store values
+            yaw_history[student_index].append(yaw)
+            pitch_history[student_index].append(pitch)
+
+            # Keep only last 5 values
+            if len(yaw_history[student_index]) > 5:
+                yaw_history[student_index].pop(0)
+                pitch_history[student_index].pop(0)
+
+            # Compute average
+            yaw_avg = sum(yaw_history[student_index]) / len(yaw_history[student_index])
+            pitch_avg = sum(pitch_history[student_index]) / len(pitch_history[student_index])
+
+
             # Show angles
             cv2.putText(
                 frame,
-                f"Yaw: {int(yaw)} Pitch: {int(pitch)}",
+                # f"Yaw: {int(yaw)} Pitch: {int(pitch)}",
+                f"Yaw: {int(yaw_avg)} Pitch: {int(pitch_avg)}",
                 (x - 80, y + 30),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.5,
