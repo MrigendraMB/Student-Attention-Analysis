@@ -38,6 +38,12 @@ out = cv2 .VideoWriter(
 
 frame_count = 0
 
+#  -------------------------------
+# Smoothing storage
+# -------------------------------
+yaw_history = {1: [], 2: [], 3: []}
+pitch_history = {1: [], 2: [], 3: []}
+
 # Head Pose Estimation
 def get_head_pose(face_landmarks, image_w, image_h):
     # 2D image points
@@ -87,6 +93,12 @@ def get_head_pose(face_landmarks, image_w, image_h):
     angles, _, _, _, _, _ = cv2.RQDecomp3x3(rmat)
 
     pitch, yaw, roll = angles
+    
+    # Fix pitch range
+    if pitch > 90:
+        pitch = pitch - 180
+    elif pitch < -90:
+        pitch = pitch + 180
 
     return yaw, pitch, roll
 
