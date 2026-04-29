@@ -192,7 +192,7 @@ while cap.isOpened():
             pitch_history[student_index].append(pitch)
 
             # Keep only last 5 values
-            if len(yaw_history[student_index]) > 5:
+            if len(yaw_history[student_index]) > 3:
                 yaw_history[student_index].pop(0)
                 pitch_history[student_index].pop(0)
 
@@ -213,6 +213,9 @@ while cap.isOpened():
                 2
             )
 
+            # attention classify
+            attention = classify_attention(yaw_avg, pitch_avg)
+
             # Draw circle on nose
             # -------------------------------
             # Existing drawing
@@ -222,7 +225,8 @@ while cap.isOpened():
             # Label student
             cv2.putText(
                 frame,
-                student_id,
+                # student_id,
+                attention,
                 (x - 50, y - 20),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.6,
