@@ -44,6 +44,28 @@ frame_count = 0
 yaw_history = {1: [], 2: [], 3: []}
 pitch_history = {1: [], 2: [], 3: []}
 
+# -------------------------------
+# Classification rule
+# -------------------------------
+
+def classify_attention(yaw, pitch):
+    # Absolute values
+    yaw_abs = abs(yaw)
+    pitch_abs = abs(pitch)
+
+    # Attentive
+    if yaw_abs <= 20 and pitch_abs <= 15:
+        return "Attentive"
+
+    # Partially Attentive
+    elif (20 < yaw_abs <= 35) or (15 < pitch_abs <= 25):
+        return "Partial"
+
+    # Inattentive
+    else:
+        return "Inattentive"
+
+
 # Head Pose Estimation
 def get_head_pose(face_landmarks, image_w, image_h):
     # 2D image points
