@@ -50,6 +50,47 @@ def get_head_pose(face_landmarks, image_w, image_h):
         (face_landmarks.landmark[291].x * image_w, face_landmarks.landmark[291].y * image_h) # Right mouth
     ], dtype="double")
 
+     # 3D model points
+    model_points = np.array([
+        (0.0, 0.0, 0.0),       
+        (0.0, -63.6, -12.5),   
+        (-43.3, 32.7, -26.0),  
+        (43.3, 32.7, -26.0),   
+        (-28.9, -28.9, -24.1), 
+        (28.9, -28.9, -24.1)
+    ])
+
+    # Camera matrix
+    focal_length = image_w
+    center = (image_w / 2, image_h / 2)
+
+    camera_matrix = np.array([
+        [focal_length, 0, center[0]],
+        [0, focal_length, center[1]],
+        [0, 0, 1]
+    ], dtype="double")
+
+    dist_coeffs = np.zeros((4,1))  # no distortion
+
+    # Solve PnP
+    success, rotation_vector, translation_vector = cv2.solvePnP(
+        model_points,
+        image_points,
+        camera_matrix,
+        dist_coeffs
+    )
+
+    # Convert rotation vector to matrix
+    rmat, _ = cv2.Rodrigues(rotation_vector)
+
+    # Get angles
+    angles, _, _, _, _, _ = cv2.RQDecomp3x3(rmat)
+
+    pitch, yaw, roll = angles
+
+    return yaw, pitch, roll
+
+
 
 # -------------------------------
 # Main Loop
