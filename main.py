@@ -38,6 +38,19 @@ out = cv2 .VideoWriter(
 
 frame_count = 0
 
+# Head Pose Estimation
+def get_head_pose(face_landmarks, image_w, image_h):
+    # 2D image points
+    image_points = np.array([
+        (face_landmarks.landmark[1].x * image_w, face_landmarks.landmark[1].y * image_h),   # Nose
+        (face_landmarks.landmark[152].x * image_w, face_landmarks.landmark[152].y * image_h), # Chin
+        (face_landmarks.landmark[33].x * image_w, face_landmarks.landmark[33].y * image_h),  # Left eye
+        (face_landmarks.landmark[263].x * image_w, face_landmarks.landmark[263].y * image_h), # Right eye
+        (face_landmarks.landmark[61].x * image_w, face_landmarks.landmark[61].y * image_h),  # Left mouth
+        (face_landmarks.landmark[291].x * image_w, face_landmarks.landmark[291].y * image_h) # Right mouth
+    ], dtype="double")
+
+
 # -------------------------------
 # Main Loop
 # -------------------------------
@@ -89,7 +102,27 @@ while cap.isOpened():
             x = face["x"]
             y = face["y"]
 
+            # -------------------------------
+            # 🧠 Head Pose Estimation HERE
+            # -------------------------------
+            h, w, _ = frame.shape
+            yaw, pitch, roll = get_head_pose(face["landmarks"], w, h)
+
+            # Show angles
+            cv2.putText(
+                frame,
+                f"Yaw: {int(yaw)} Pitch: {int(pitch)}",
+                (x - 80, y + 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.5,
+                (0, 255, 255),
+                2
+            )
+
             # Draw circle on nose
+            # -------------------------------
+            # Existing drawing
+            # -------------------------------
             cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
 
             # Label student
