@@ -1,6 +1,7 @@
 import cv2
 import mediapipe as mp
 import numpy as np
+import csv
 
 # -------------------------------
 # Initialize MediaPipe Face Mesh
@@ -11,6 +12,18 @@ face_mesh = mp_face_mesh.FaceMesh(
     max_num_faces=3,
     refine_landmarks=True
 )
+
+
+csv_file = open("frame_data.csv", "w", newline="")
+csv_writer = csv.writer(csv_file)
+csv_writer.writerow(["Frame", "Student", "Yaw", "Pitch", "Attention"])
+
+summary = {
+    1: {"Attentive": 0, "Partial": 0, "Inattentive": 0, "Total": 0},
+    2: {"Attentive": 0, "Partial": 0, "Inattentive": 0, "Total": 0},
+    3: {"Attentive": 0, "Partial": 0, "Inattentive": 0, "Total": 0}
+}
+
 
 # -------------------------------
 # Load Video
@@ -216,6 +229,18 @@ while cap.isOpened():
             # attention classify
             attention = classify_attention(yaw_avg, pitch_avg)
 
+            summary[student_index]["Total"] += 1
+            summary[student_index][attention] += 1
+
+            csv_writer.writerow([
+                frame_count,
+                student_id,
+                round(yaw_avg, 2),
+                round(pitch_avg, 2),
+                attention
+            ])
+
+
             # Draw circle on nose
             # -------------------------------
             # Existing drawing
@@ -254,3 +279,23 @@ while cap.isOpened():
 cap.release()
 out.release()
 cv2.destroyAllWindows()
+
+
+with open("summary_report.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+
+    writer.writerow(["Student", "Attentive %", "Partial %", "Inattentive %"])
+
+    for student, data in summary.items():
+        total = data["Total"]
+        if total == 0:
+            continue
+
+        writer.writerow([
+            f"Student {student}",
+            round((data["Attentive"] / total) * 100, 2),
+            round((data["Partial"] / total) * 100, 2),
+            round((data["Inattentive"] / total) * 100, 2)
+        ])
+
+        csv_file.close()
