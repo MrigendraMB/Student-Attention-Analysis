@@ -1,0 +1,224 @@
+/* assets/styles/components.css */
+/* Cards */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #eaeaea;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Buttons */
+.stButton > button {
+    background: #1E3A8A !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.stButton > button:hover {
+    background: #1E40AF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.2) !important;
+}
+
+.stForm .stButton > button {
+    width: 100% !important;
+}
+
+/* Input fields */
+.stTextInput > div > div > input {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 0.75rem !important;
+    color: #333 !important;
+    font-size: 0.9rem !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #1E3A8A !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1) !important;
+    outline: none !important;
+}
+
+/* Labels */
+.stTextInput label {
+    color: #666 !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Checkbox */
+.stCheckbox {
+    background: transparent !important;
+}
+
+.stCheckbox label {
+    color: #555 !important;
+    font-size: 0.85rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.stCheckbox input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    background-color: white !important;
+    border: 2px solid #1E3A8A !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+.stCheckbox input[type="checkbox"]:checked {
+    background-color: #1E3A8A !important;
+    position: relative !important;
+}
+
+/* Metric Cards */
+.metric-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.metric-card h3 {
+    color: #1E3A8A;
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.metric-card p {
+    color: #666;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.85rem;
+}
+
+/* Step Cards */
+.step-card {
+    text-align: center;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: #1E3A8A;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: white;
+}
+
+.step-card h3 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.step-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+.step-tag {
+    color: #1E3A8A;
+    font-size: 0.7rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Divider */
+.custom-divider {
+    background: #eaeaea;
+    height: 1px;
+    border: none;
+    margin: 2rem 0;
+}
+
+/* Alerts */
+.alert-success {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.alert-warning {
+    background: #FFF3E0;
+    color: #E65100;
+    border: 1px solid #FFE0B2;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+/* Sidebar */
+.custom-sidebar {
+    background: #fafafa;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    border-right: 1px solid #eaeaea;
+}
+
+/* Links */
+a {
+    color: #1E3A8A !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #1E40AF !important;
+    text-decoration: underline !important;
+}

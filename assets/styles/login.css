@@ -1,0 +1,99 @@
+/* assets/styles/login.css */
+.login-left {
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 3rem;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #eaeaea;
+}
+
+.login-left h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #1E3A8A;
+    letter-spacing: -0.5px;
+}
+
+.login-left h2 {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.login-left .tagline {
+    font-size: 0.9rem;
+    color: #888;
+    line-height: 1.5;
+    margin-top: 1rem;
+}
+
+.quote-text {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eaeaea;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.quote-text strong {
+    color: #1E3A8A;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.login-right {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid #eaeaea;
+}
+
+.login-header {
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #1E3A8A;
+}
+
+.login-header p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.divider-text {
+    text-align: center;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+.divider-text::before,
+.divider-text::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #eaeaea;
+}
+
+.divider-text::before {
+    left: 0;
+}
+
+.divider-text::after {
+    right: 0;
+}
+
+.divider-text span {
+    background: white;
+    padding: 0 1rem;
+    color: #999;
+    font-size: 0.8rem;
+}
