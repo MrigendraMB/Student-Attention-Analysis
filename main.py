@@ -182,6 +182,11 @@ while cap.isOpened():
         # -------------------------------
         faces_data = sorted(faces_data, key=lambda f: f["x"])
 
+        attentive_count = 0
+        partial_count = 0
+        inattentive_count = 0
+        total_count = len(faces_data)
+
         # -------------------------------
         # Assign Student IDs
         # -------------------------------
@@ -230,6 +235,13 @@ while cap.isOpened():
             # attention classify
             attention = classify_attention(yaw_avg, pitch_avg)
 
+            if attention == "Attentive":
+                attentive_count += 1
+            elif attention == "Partial":
+                partial_count += 1
+            else:
+                inattentive_count += 1
+
             summary[student_index]["Total"] += 1
             summary[student_index][attention] += 1
 
@@ -257,6 +269,13 @@ while cap.isOpened():
             )
 
             # Label student
+            if attention == "Attentive":
+                color = (0, 255, 0)    # Green
+            elif attention == "Partial":
+                color = (0, 255, 255)  # Yellow
+            else:
+                color = (0, 0, 255)
+
             cv2.putText(
                 frame,
                 # student_id,
@@ -271,6 +290,12 @@ while cap.isOpened():
     # -------------------------------
     # Show live
     # -------------------------------
+    cv2.rectangle(frame, (10, 10), (250, 100), (0, 0, 0), -1)
+    cv2.putText(frame, f"Attentive:   {attentive_count}/{total_count}", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+    cv2.putText(frame, f"Partial:     {partial_count}/{total_count}", (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+    cv2.putText(frame, f"Inattentive: {inattentive_count}/{total_count}", (20, 85), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+
+
     cv2.imshow("Attention Analysis", frame)
 
     # -------------------------------
