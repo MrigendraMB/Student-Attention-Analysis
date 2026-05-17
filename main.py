@@ -7,6 +7,9 @@ import csv
 # Initialize MediaPipe Face Mesh
 # -------------------------------
 mp_face_mesh = mp.solutions.face_mesh
+mp_drawing = mp.solutions.drawing_utils
+mp_drawing_styles = mp.solutions.drawing_styles
+
 face_mesh = mp_face_mesh.FaceMesh(
     static_image_mode=False,
     max_num_faces=3,
@@ -137,8 +140,6 @@ def get_head_pose(face_landmarks, image_w, image_h):
 
     return yaw, pitch, roll
 
-
-
 # -------------------------------
 # Main Loop
 # -------------------------------
@@ -247,6 +248,14 @@ while cap.isOpened():
             # -------------------------------
             cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
 
+            mp_drawing.draw_landmarks(
+                frame,
+                face["landmarks"],
+                mp_face_mesh.FACEMESH_TESSELATION,
+                landmark_drawing_spec=None,
+                connection_drawing_spec=mp_drawing_styles.get_default_face_mesh_tesselation_style()
+            )
+
             # Label student
             cv2.putText(
                 frame,
@@ -298,4 +307,4 @@ with open("summary_report.csv", "w", newline="") as f:
             round((data["Inattentive"] / total) * 100, 2)
         ])
 
-        csv_file.close()
+    csv_file.close()
