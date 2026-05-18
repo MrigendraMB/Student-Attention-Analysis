@@ -7,6 +7,8 @@ app = Flask(__name__)
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+processing_status = "idle"  # idle, processing, done
+
 @app.route("/")
 def home():
     return "Backend is running!"
@@ -29,3 +31,18 @@ def upload_video():
 @app.route("/status", methods=["GET"])
 def get_status():
     return jsonify({"status": processing_status}), 200
+
+@app.route("/results", methods=["GET"])
+def get_results():
+    results_path = "summary_report.csv"
+
+    if not os.path.exists(results_path):
+        return jsonify({"error": "Results not ready yet"}), 404
+
+    results = []
+    with open(results_path, "r") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            results.append(row)
+
+    return jsonify({"results": results}), 200
