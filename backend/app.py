@@ -1,5 +1,6 @@
 import os 
 from flask import Flask, request, jsonify, send_file
+from main import process_video
 import csv
 
 app = Flask(__name__)
@@ -8,6 +9,19 @@ UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 processing_status = "idle"  # idle, processing, done
+
+
+def run_processing(video_path):
+    global processing_status
+    processing_status = "processing"
+    process_video(
+        video_path=video_path,
+        output_path="output.mp4",
+        csv_path="frame_data.csv",
+        summary_path="summary_report.csv"
+    )
+    processing_status = "done"
+
 
 @app.route("/")
 def home():
