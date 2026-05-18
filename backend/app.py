@@ -2,6 +2,8 @@ import os
 from flask import Flask, request, jsonify, send_file
 from main import process_video
 import csv
+import threading
+
 
 app = Flask(__name__)
 
@@ -10,9 +12,9 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 processing_status = "idle"  # idle, processing, done
 
-
 def run_processing(video_path):
     global processing_status
+
     processing_status = "processing"
     process_video(
         video_path=video_path,
@@ -29,6 +31,8 @@ def home():
 
 @app.route("/upload", methods=["POST"])
 def upload_video():
+    global processing_status
+
     if "video" not in request.files:
         return jsonify({"error": "No video file sent"}), 400
 
@@ -39,6 +43,10 @@ def upload_video():
 
     video_path = os.path.join(UPLOAD_FOLDER, "input.mp4")
     file.save(video_path)
+
+    processing_status = "idle"
+    thread = threading.Thread(target=run_processing, args=(video_path,))
+    thread.start()
 
     return jsonify({"message": "Video uploaded successfully!"}), 200
 
