@@ -46,3 +46,15 @@ def get_results():
             results.append(row)
 
     return jsonify({"results": results}), 200
+
+@app.route("/video", methods=["GET"])
+def get_video():
+    video_path = "fixed_output.mp4"
+
+    if not os.path.exists(video_path):
+        return jsonify({"error": "Video not ready yet"}), 404
+
+    return send_file(video_path, mimetype="video/mp4")
+
+if __name__ == "__main__":
+    app.run(debug=True)
