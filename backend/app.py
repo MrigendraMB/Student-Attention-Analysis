@@ -10,3 +10,19 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 @app.route("/")
 def home():
     return "Backend is running!"
+
+@app.route("/upload", methods=["POST"])
+def upload_video():
+    if "video" not in request.files:
+        return jsonify({"error": "No video file sent"}), 400
+
+    file = request.files["video"]
+
+    if file.filename == "":
+        return jsonify({"error": "No file selected"}), 400
+
+    video_path = os.path.join(UPLOAD_FOLDER, "input.mp4")
+    file.save(video_path)
+
+    return jsonify({"message": "Video uploaded successfully!"}), 200
+
