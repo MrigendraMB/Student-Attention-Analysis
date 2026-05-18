@@ -26,3 +26,6 @@ def upload_video():
 
     return jsonify({"message": "Video uploaded successfully!"}), 200
 
+@app.route("/status", methods=["GET"])
+def get_status():
+    return jsonify({"status": processing_status}), 200
