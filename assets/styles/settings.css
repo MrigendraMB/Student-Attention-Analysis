@@ -1,0 +1,161 @@
+/* assets/styles/settings.css */
+.settings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+.settings-header {
+    margin-bottom: 2rem;
+}
+
+.settings-header h1 {
+    color: #1E3A8A;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.settings-header p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Settings Tabs */
+.settings-tabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 2px solid #eaeaea;
+    margin-bottom: 2rem;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    color: #666;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tab-button.active {
+    color: #1E3A8A;
+    border-bottom: 2px solid #1E3A8A;
+    margin-bottom: -2px;
+}
+
+/* Settings Panel */
+.settings-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid #eaeaea;
+}
+
+.setting-group {
+    margin-bottom: 2rem;
+}
+
+.setting-group h3 {
+    color: #1E3A8A;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Slider */
+.slider-container {
+    margin: 1rem 0;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    color: #666;
+    font-size: 0.75rem;
+}
+
+/* Theme Options */
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.theme-card {
+    padding: 1rem;
+    border: 2px solid #eaeaea;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.theme-card:hover {
+    border-color: #1E3A8A;
+    background: #F0F4FF;
+}
+
+.theme-card.selected {
+    border-color: #1E3A8A;
+    background: #F0F4FF;
+}
+
+/* Checkbox Setting */
+.checkbox-setting {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Pro Tip */
+.pro-tip {
+    background: #F0F4FF;
+    border-left: 4px solid #1E3A8A;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.pro-tip strong {
+    color: #1E3A8A;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Settings Actions */
+.settings-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eaeaea;
+}
+
+/* Retention Options */
+.retention-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.retention-card {
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.retention-card:hover {
+    border-color: #1E3A8A;
+    background: #F0F4FF;
+}

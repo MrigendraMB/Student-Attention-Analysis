@@ -1,14 +1,14 @@
 # app.py
 import streamlit as st
 from pathlib import Path
-from pages import login, register, dashboard, upload, analysis, results, reports
+from pages import login, register, dashboard, upload, analysis, results, reports, settings, help
 
 # Page configuration
 st.set_page_config(
     page_title="StudenTion | Student Attention Analysis",
     page_icon="🎓",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 def load_css():
@@ -16,8 +16,9 @@ def load_css():
     css_dir = Path("assets/styles")
     css_dir.mkdir(parents=True, exist_ok=True)
     
-    # List of CSS files to load
-    css_files = ["main.css", "components.css", "login.css", "dashboard.css"]
+    # List of all CSS files to load
+    css_files = ["main.css", "components.css", "login.css", "register.css", 
+                 "dashboard.css", "results.css", "reports.css", "settings.css", "help.css"]
     
     # Load each CSS file
     for css_file in css_files:
@@ -44,7 +45,9 @@ def router():
         "upload": upload.show,
         "analysis": analysis.show,
         "results": results.show,
-        "reports": reports.show
+        "reports": reports.show,
+        "settings": settings.show,
+        "help": help.show
     }
     pages.get(st.session_state.page, lambda: None)()
 

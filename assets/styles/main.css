@@ -57,8 +57,23 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 .fade-in {
     animation: fadeIn 0.4s ease-out;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
 }
 
 /* Responsive */
@@ -78,11 +93,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .block-container {
-    padding-top: 2rem !important;
+    padding-top: 1rem !important;
     padding-bottom: 2rem !important;
     max-width: 1200px !important;
 }
 
 div[data-testid="stVerticalBlock"] {
     background-color: transparent !important;
+}
+
+/* Remove default button styling */
+.stButton button {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Better spacing for columns */
+.row-widget.stRadio > div {
+    flex-direction: row !important;
+    gap: 1rem;
 }

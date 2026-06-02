@@ -1,5 +1,16 @@
 /* assets/styles/components.css */
-/* Cards */
+
+/* ==================== IMPORT FONTS ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ==================== GLOBAL RESET ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================== CARDS ==================== */
 .card {
     background: #ffffff;
     border-radius: 12px;
@@ -14,7 +25,7 @@
     transform: translateY(-2px);
 }
 
-/* Buttons */
+/* ==================== BUTTONS ==================== */
 .stButton > button {
     background: #1E3A8A !important;
     color: white !important;
@@ -23,6 +34,8 @@
     border-radius: 8px !important;
     transition: all 0.2s ease !important;
     padding: 0.5rem 1rem !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
 }
 
 .stButton > button:hover {
@@ -31,11 +44,42 @@
     box-shadow: 0 2px 8px rgba(30, 58, 138, 0.2) !important;
 }
 
+.stButton > button:active {
+    transform: translateY(0);
+}
+
 .stForm .stButton > button {
     width: 100% !important;
 }
 
-/* Input fields */
+/* Sidebar button styling */
+.custom-sidebar .stButton button {
+    background: transparent !important;
+    color: #666 !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+}
+
+.custom-sidebar .stButton button:hover {
+    background: #F0F4FF !important;
+    color: #1E3A8A !important;
+}
+
+/* Secondary Button Style */
+.button-secondary {
+    background: transparent !important;
+    border: 1px solid #1E3A8A !important;
+    color: #1E3A8A !important;
+}
+
+.button-secondary:hover {
+    background: #F0F4FF !important;
+    border-color: #1E3A8A !important;
+    color: #1E3A8A !important;
+}
+
+/* ==================== INPUT FIELDS ==================== */
 .stTextInput > div > div > input {
     background-color: #F8F9FA !important;
     border: 1px solid #e0e0e0 !important;
@@ -43,6 +87,13 @@
     padding: 0.75rem !important;
     color: #333 !important;
     font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.stTextInput > div > div > input:hover {
+    border-color: #bbb !important;
+    background-color: #ffffff !important;
 }
 
 .stTextInput > div > div > input:focus {
@@ -52,25 +103,86 @@
     outline: none !important;
 }
 
-/* Labels */
+/* Text Area */
+.stTextArea > div > div > textarea {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 0.75rem !important;
+    color: #333 !important;
+    font-size: 0.9rem !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.stTextArea > div > div > textarea:focus {
+    border-color: #1E3A8A !important;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1) !important;
+    outline: none !important;
+}
+
+/* Select Box */
+.stSelectbox > div > div {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+}
+
+/* Number Input */
+.stNumberInput > div > div > input {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 0.75rem !important;
+}
+
+/* Date Input */
+.stDateInput > div > div > input {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 0.75rem !important;
+}
+
+/* ==================== LABELS ==================== */
 .stTextInput label {
-    color: #666 !important;
+    color: #333 !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 0.5rem !important;
+    display: block !important;
+}
+
+.stTextArea label {
+    color: #333 !important;
     font-weight: 500 !important;
     font-size: 0.8rem !important;
     margin-bottom: 0.5rem !important;
 }
 
-/* Checkbox */
+.stSelectbox label {
+    color: #333 !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+}
+
+.stSlider label {
+    color: #333 !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+}
+
+/* ==================== CHECKBOX ==================== */
 .stCheckbox {
     background: transparent !important;
 }
 
-.stCheckbox label {
-    color: #555 !important;
+.stCheckbox > label {
+    color: #333 !important;
     font-size: 0.85rem !important;
     display: inline-flex !important;
     align-items: center !important;
     gap: 8px !important;
+    cursor: pointer !important;
 }
 
 .stCheckbox input[type="checkbox"] {
@@ -81,6 +193,11 @@
     border-radius: 4px !important;
     cursor: pointer !important;
     margin: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.stCheckbox input[type="checkbox"]:hover {
+    border-color: #1E40AF !important;
 }
 
 .stCheckbox input[type="checkbox"]:checked {
@@ -88,9 +205,32 @@
     position: relative !important;
 }
 
-/* Metric Cards */
+/* ==================== RADIO BUTTONS ==================== */
+.stRadio > div {
+    gap: 1rem !important;
+}
+
+.stRadio label {
+    color: #333 !important;
+    font-size: 0.85rem !important;
+}
+
+.stRadio input[type="radio"] {
+    accent-color: #1E3A8A !important;
+}
+
+/* ==================== SLIDERS ==================== */
+.stSlider > div > div > div {
+    background-color: #1E3A8A !important;
+}
+
+.stSlider > div > div > div > div {
+    background-color: #1E3A8A !important;
+}
+
+/* ==================== METRIC CARDS ==================== */
 .metric-card {
-    background: #f8f9fa;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     border-radius: 12px;
     padding: 1.5rem;
     text-align: center;
@@ -99,8 +239,8 @@
 }
 
 .metric-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .metric-card h3 {
@@ -116,19 +256,25 @@
     font-size: 0.85rem;
 }
 
-/* Step Cards */
+.metric-card small {
+    font-size: 0.7rem;
+    color: #999;
+}
+
+/* ==================== STEP CARDS ==================== */
 .step-card {
     text-align: center;
     padding: 2rem;
-    background: #ffffff;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
     border-radius: 12px;
     border: 1px solid #eaeaea;
     transition: all 0.2s ease;
+    height: 100%;
 }
 
 .step-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 }
 
 .step-number {
@@ -165,7 +311,7 @@
     letter-spacing: 1px;
 }
 
-/* Divider */
+/* ==================== DIVIDERS ==================== */
 .custom-divider {
     background: #eaeaea;
     height: 1px;
@@ -173,7 +319,14 @@
     margin: 2rem 0;
 }
 
-/* Alerts */
+.gradient-divider {
+    background: linear-gradient(90deg, transparent, #1E3A8A, transparent);
+    height: 2px;
+    border: none;
+    margin: 2rem 0;
+}
+
+/* ==================== ALERTS ==================== */
 .alert-success {
     background: #E8F5E9;
     color: #2E7D32;
@@ -204,7 +357,17 @@
     font-size: 0.9rem;
 }
 
-/* Sidebar */
+.alert-info {
+    background: #E3F2FD;
+    color: #1565C0;
+    border: 1px solid #BBDEFB;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+/* ==================== SIDEBAR ==================== */
 .custom-sidebar {
     background: #fafafa;
     padding: 2rem 1rem;
@@ -212,13 +375,315 @@
     border-right: 1px solid #eaeaea;
 }
 
-/* Links */
+/* ==================== ACTIVE NAVIGATION ==================== */
+.nav-active {
+    background: #F0F4FF;
+    border-radius: 8px;
+    margin: 2px 0;
+}
+
+.nav-active button {
+    color: #1E3A8A !important;
+    font-weight: 600 !important;
+}
+
+/* ==================== LINKS ==================== */
 a {
     color: #1E3A8A !important;
     text-decoration: none !important;
+    transition: color 0.2s ease !important;
 }
 
 a:hover {
     color: #1E40AF !important;
     text-decoration: underline !important;
+}
+
+/* ==================== ENGAGEMENT BADGES ==================== */
+.engagement-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.engagement-high {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.engagement-medium {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+.engagement-low {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-attentive {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.status-distracted {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.status-neutral {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+/* ==================== TABLES ==================== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 1rem;
+    background: #f8f9fa;
+    color: #1E3A8A;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #eaeaea;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* ==================== PROGRESS BARS ==================== */
+.custom-progress {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.custom-progress-fill {
+    background: #1E3A8A;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* ==================== TABS ==================== */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 1rem;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #666;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    color: #1E3A8A;
+    border-bottom: 2px solid #1E3A8A;
+}
+
+/* ==================== EXPANDER ==================== */
+.streamlit-expanderHeader {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    color: #1E3A8A;
+    font-weight: 500;
+}
+
+.streamlit-expanderHeader:hover {
+    background-color: #F0F4FF;
+}
+
+/* ==================== FILE UPLOADER ==================== */
+.stFileUploader > div > div {
+    background-color: #f8f9fa;
+    border: 2px dashed #e0e0e0;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.stFileUploader > div > div:hover {
+    border-color: #1E3A8A;
+    background-color: #F0F4FF;
+}
+
+/* ==================== MULTISELECT ==================== */
+.stMultiSelect > div > div {
+    background-color: #F8F9FA !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+}
+
+/* ==================== COLOR PICKER ==================== */
+.stColorPicker > div > div {
+    border-radius: 8px !important;
+}
+
+/* ==================== TOGGLE SWITCH ==================== */
+.stToggle > label {
+    color: #333 !important;
+}
+
+.stToggle [data-baseweb="toggle"] {
+    background-color: #1E3A8A !important;
+}
+
+/* ==================== METRICS ==================== */
+[data-testid="stMetricValue"] {
+    color: #1E3A8A !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: #2E7D32 !important;
+}
+
+/* ==================== INFO BOXES ==================== */
+.pro-tip {
+    background: #F0F4FF;
+    border-left: 4px solid #1E3A8A;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.pro-tip strong {
+    color: #1E3A8A;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== HOW IT WORKS SECTION ==================== */
+.how-it-works {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.how-it-works h2 {
+    color: #1E3A8A;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.how-it-works p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ==================== CONTAINER SPACING ==================== */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 2rem !important;
+}
+
+/* Remove extra margins */
+.reports-header, 
+.settings-header,
+.help-header,
+.results-header {
+    margin-bottom: 1.5rem !important;
+}
+
+.engagement-summary {
+    margin-top: 0 !important;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .metric-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .step-card {
+        padding: 1rem;
+    }
+    
+    .step-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .step-card p {
+        font-size: 0.8rem;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.5rem;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .custom-sidebar {
+        display: none;
+    }
+    
+    .stButton {
+        display: none;
+    }
+    
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
 }
