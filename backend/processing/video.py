@@ -1,8 +1,9 @@
 import cv2
 import mediapipe as mp
-import os
 from processing.pose import get_head_pose
 from processing.attention import classify_attention
+from processing.detector import detect_faces_two_stage
+
 
 # *************************
 # Initialize MediaPipe
@@ -16,13 +17,6 @@ mp_drawing_styles = mp.solutions.drawing_styles
 # Called by Flask when video is uploaded and Returns summary and frame_data
 # **************************************************************************
 def process_video(video_path, output_path):
-
-    # Initialize face mesh
-    face_mesh = mp_face_mesh.FaceMesh(
-        static_image_mode=False,
-        max_num_faces=5,
-        refine_landmarks=True
-    )
 
     # These will be returned to Flask (i.e. summary and frame data which will append soon)
     summary = {}
@@ -54,6 +48,7 @@ def process_video(video_path, output_path):
     # *************************
     # MAIN FRAME LOOP
     # *************************
+
     while cap.isOpened():
         ret, frame = cap.read()
         if not ret:
@@ -65,26 +60,32 @@ def process_video(video_path, output_path):
         if frame_count % frame_interval != 0:
             continue
 
-        # Convert BGR to RGB for MediaPipe
-        rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        results = face_mesh.process(rgb_frame)
+        # *************************
+        # Two stage face detection
+        # Detects far and close faces
+        # *************************
+        faces_data = detect_faces_two_stage(frame)
 
-        faces_data = []
-
-        if results.multi_face_landmarks:
-
-            # Collect all detected faces (This loop helps to get the faces in that video and append to the array)
-            for face_landmarks in results.multi_face_landmarks:
-                h, w, _ = frame.shape
-                nose = face_landmarks.landmark[1]
-                x = int(nose.x * w)
-                y = int(nose.y * h)
-                faces_data.append({"landmarks": face_landmarks, "x": x, "y": y})
+        if len(faces_data) > 0:
 
             # Sort faces left to right (For now only """"CHANGE NEEDED LATTER WHEN DONE TRACKING SYS"""")
             faces_data = sorted(faces_data, key=lambda f: f["x"])
 
-            # Reset frame counts for overview panel
+            # Remove duplicate faces that are too close
+            filtered_faces = []
+            for face in faces_data:
+                too_close = False
+                for existing in filtered_faces:
+                    distance = abs(face["x"] - existing["x"])
+                    if distance < 50:
+                        too_close = True
+                        break
+                if not too_close:
+                    filtered_faces.append(face)
+
+            faces_data = filtered_faces
+
+            # Reset counts for overview panel
             attentive_count = 0
             partial_count = 0
             inattentive_count = 0
@@ -97,10 +98,13 @@ def process_video(video_path, output_path):
 
                 x = face["x"]
                 y = face["y"]
-                h, w, _ = frame.shape
 
-                # Get head angles
-                yaw, pitch, roll = get_head_pose(face["landmarks"], w, h)
+                # Get head angles using crop dimensions
+                yaw, pitch, roll = get_head_pose(
+                    face["landmarks"],
+                    face["crop_w"],
+                    face["crop_h"]
+                )
 
                 # Auto create storage for new students
                 if student_index not in summary:
@@ -121,7 +125,6 @@ def process_video(video_path, output_path):
                 yaw_avg = sum(yaw_history[student_index]) / len(yaw_history[student_index])
                 pitch_avg = sum(pitch_history[student_index]) / len(pitch_history[student_index])
 
-
                 attention = classify_attention(yaw_avg, pitch_avg)
 
                 # Set color based on attention
@@ -133,7 +136,7 @@ def process_video(video_path, output_path):
                     color = (0, 255, 255)  
                 else:
                     inattentive_count += 1
-                    color = (0, 0, 255)   
+                    color = (0, 0, 255)    
 
                 # Update summary counts
                 summary[student_index]["Total"] += 1
@@ -152,16 +155,20 @@ def process_video(video_path, output_path):
                 cv2.circle(frame, (x, y), 5, color, -1)
 
                 # Draw full face mesh
-                mp_drawing.draw_landmarks(
-                    frame, face["landmarks"],
-                    mp_face_mesh.FACEMESH_TESSELATION,
-                    landmark_drawing_spec=None,
-                    connection_drawing_spec=mp_drawing_styles.get_default_face_mesh_tesselation_style()
-                )
+                # mp_drawing.draw_landmarks(
+                #     frame, face["landmarks"],
+                #     mp_face_mesh.FACEMESH_TESSELATION,
+                #     landmark_drawing_spec=None,
+                #     connection_drawing_spec=mp_drawing_styles.get_default_face_mesh_tesselation_style()
+                # )
 
                 # Draw attention label
                 cv2.putText(frame, attention, (x - 50, y - 20),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
+
+                # Draw student id
+                cv2.putText(frame, student_id, (x - 50, y - 40),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
                 # Draw yaw and pitch angles
                 cv2.putText(frame, f"Yaw: {int(yaw_avg)} Pitch: {int(pitch_avg)}",
@@ -175,16 +182,11 @@ def process_video(video_path, output_path):
             cv2.putText(frame, f"Partial:     {partial_count}/{total_count}", (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
             cv2.putText(frame, f"Inattentive: {inattentive_count}/{total_count}", (20, 85), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
 
-        # Save processed frame to output video
         out.write(frame)
 
-    # *************************
-    # Cleanup
-    # *************************
     cap.release()
     out.release()
 
-    # Return data to Flask
     return {
         "summary": summary,
         "frame_data": frame_data
