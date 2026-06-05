@@ -1,7 +1,4 @@
-"""Data aggregation module for attention analytics.
-
-Author: Mrigendra Man Baidhya
-"""
+"""Data aggregation module for attention analytics."""
 
 from __future__ import annotations
 
@@ -12,8 +9,6 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
-
-AUTHOR = "Mrigendra Man Baidhya"
 
 
 @dataclass
@@ -220,7 +215,6 @@ class DataAggregationModule:
             "class_analytics": result.class_analytics.to_dict(orient="records"),
             "time_breakdown": result.time_breakdown.to_dict(orient="records"),
             "insights": result.insights.to_dict(orient="records"),
-            "author": AUTHOR,
         }
         with open(json_path, "w", encoding="utf-8") as fp:
             json.dump(json_payload, fp, indent=2)
@@ -236,6 +230,6 @@ class DataAggregationModule:
 
 if __name__ == "__main__":
     print("=" * 72)
-    print(f"Data Aggregation Module | Author: {AUTHOR}")
+    print("Data Aggregation Module")
     print("Import this module in backend/dashboard to generate analytics reports.")
     print("=" * 72)

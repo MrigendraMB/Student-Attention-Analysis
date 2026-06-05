@@ -1,22 +1,17 @@
-"""Demo runner for preprocessing + data aggregation modules.
-
-Author: Mrigendra Man Baidhya
-"""
+"""Demo runner for preprocessing + data aggregation modules."""
 
 from __future__ import annotations
 
 import argparse
 import os
 
-from Data_Aggregation_Module import AUTHOR as AGG_AUTHOR
 from Data_Aggregation_Module import DataAggregationModule
-from Video_Preprocessing_Module import AUTHOR as PREPROCESS_AUTHOR
 from Video_Preprocessing_Module import VideoPreprocessingModule
 
 
 def run_demo(video_path: str, frame_csv: str, summary_csv: str | None, output_dir: str) -> None:
     print("\n" + "=" * 72)
-    print(f"Section 1: Video Preprocessing Module | Author: {PREPROCESS_AUTHOR}")
+    print("Section 1: Video Preprocessing Module")
     print("=" * 72)
 
     preprocessor = VideoPreprocessingModule(target_fps=4)
@@ -38,7 +33,7 @@ def run_demo(video_path: str, frame_csv: str, summary_csv: str | None, output_di
         print(f"Sample extraction check complete. Sampled frames (preview run): {sampled}")
 
     print("\n" + "=" * 72)
-    print(f"Section 2: Data Aggregation Module | Author: {AGG_AUTHOR}")
+    print("Section 2: Data Aggregation Module")
     print("=" * 72)
 
     if not os.path.exists(frame_csv):
@@ -64,7 +59,7 @@ def run_demo(video_path: str, frame_csv: str, summary_csv: str | None, output_di
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Run Mrigendra's preprocessing and aggregation module demo."
+        description="Run preprocessing and aggregation module demo."
     )
     parser.add_argument(
         "--video",

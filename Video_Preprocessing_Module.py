@@ -1,7 +1,3 @@
-"""Video preprocessing module for attention analysis pipeline.
-
-Author: Mrigendra Man Baidhya
-"""
 
 from __future__ import annotations
 
@@ -12,8 +8,6 @@ from typing import Dict, Iterator, List, Optional, Tuple
 import cv2
 import numpy as np
 
-
-AUTHOR = "Mrigendra Man Baidhya"
 
 
 @dataclass
@@ -173,7 +167,7 @@ class VideoPreprocessingModule:
 
 def _print_module_banner() -> None:
     print("=" * 72)
-    print(f"Video Preprocessing Module | Author: {AUTHOR}")
+    print("Video Preprocessing Module")
     print("4 FPS sampling pipeline-ready module initialized.")
     print("=" * 72)
 
