@@ -1,0 +1,9 @@
+streamlit
+numpy
+pandas
+opencv-python
+mediapipe==0.10.14
+matplotlib
+flask
+flask_sqlalchemy
+flask_jwt_extended

@@ -118,10 +118,13 @@ def process_video(video_path, output_path, csv_path, summary_path):
 
     # Load input video
     cap = cv2.VideoCapture(video_path)
+    if not cap.isOpened():
+        raise RuntimeError(f"Failed to open video file: {video_path}")
+
     fps = cap.get(cv2.CAP_PROP_FPS)
 
     # Only process 4 frames per second
-    frame_interval = int(fps / 4)
+    frame_interval = max(int(round(fps / 4)), 1)
     frame_width = int(cap.get(3))
     frame_height = int(cap.get(4))
 
