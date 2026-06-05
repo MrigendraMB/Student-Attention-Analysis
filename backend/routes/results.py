@@ -2,7 +2,7 @@ import os
 import csv
 from flask import Blueprint, jsonify, send_file
 from flask_jwt_extended import jwt_required
-from models import Result, FrameData, Session
+from backend.models import Result, FrameData, Session
 
 
 results_bp = Blueprint("results", __name__)

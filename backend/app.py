@@ -1,10 +1,10 @@
 import os
 from flask import Flask
 from flask_jwt_extended import JWTManager
-from models import db
-from routes.auth import auth_bp
-from routes.upload import upload_bp
-from routes.results import results_bp
+from backend.models import db
+from backend.routes.auth import auth_bp
+from backend.routes.upload import upload_bp
+from backend.routes.results import results_bp
 
 # ********************************************************************
 # Initialize Flask app

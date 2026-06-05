@@ -1,8 +1,8 @@
 import cv2
 import mediapipe as mp
-from processing.pose import get_head_pose
-from processing.attention import classify_attention
-from processing.detector import detect_faces_two_stage
+from backend.processing.pose import get_head_pose
+from backend.processing.attention import classify_attention
+from backend.processing.detector import detect_faces_two_stage
 
 
 # *************************

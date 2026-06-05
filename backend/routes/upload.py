@@ -2,8 +2,8 @@ import os
 import threading
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from models import db, Session, Result, FrameData
-from processing.video import process_video
+from backend.models import db, Session, Result, FrameData
+from backend.processing.video import process_video
 
 
 upload_bp = Blueprint("upload", __name__)
