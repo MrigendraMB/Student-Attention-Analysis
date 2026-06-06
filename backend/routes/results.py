@@ -128,3 +128,43 @@ def get_video(session_id):
         return jsonify({"error": "Video not ready yet"}), 404
 
     return send_file("output.mp4", mimetype="video/mp4")
+
+
+# ********************************************************************
+# Get timeline data for graph
+# ********************************************************************
+@results_bp.route("/timeline/<int:session_id>", methods=["GET"])
+@jwt_required()
+def get_timeline(session_id):
+    session = Session.query.get(session_id)
+
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+
+    if session.status != "done":
+        return jsonify({"error": "Processing not done yet"}), 400
+
+    # Get frame data from database
+    frames = FrameData.query.filter_by(session_id=session_id).all()
+
+    if not frames:
+        return jsonify({"error": "No frame data found"}), 404
+
+    # Format data for timeline graph
+    timeline = {}
+
+    for row in frames:
+        if row.student not in timeline:
+            timeline[row.student] = []
+
+        timeline[row.student].append({
+            "frame": row.frame,
+            "attention": row.attention,
+            "yaw": row.yaw,
+            "pitch": row.pitch
+        })
+
+    return jsonify({
+        "session_id": session_id,
+        "timeline": timeline
+    }), 200
