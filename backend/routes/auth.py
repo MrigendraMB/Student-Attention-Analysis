@@ -66,5 +66,6 @@ def login():
     return jsonify({
         "message": "Login successful!",
         "access_token": access_token,
-        "username": user.username
+        "username": user.username,
+        "email": user.email
     }), 200
