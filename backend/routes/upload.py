@@ -4,12 +4,36 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from models import db, Session, Result, FrameData
 from processing.video import process_video
-
+from flask import current_app
 
 upload_bp = Blueprint("upload", __name__)
 
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+# ********************************************************************
+# Allowed file types for upload
+# Only .mp4 files should be accepted
+# ********************************************************************
+ALLOWED_EXTENSIONS = {"mp4"}
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+# ********************************************************************
+# Validate actual file content (not just the extension)
+# MP4 files store format info in an 'ftyp' box near the start of the
+# file, this catches renamed/spoofed files like evil.docx -> evil.mp4
+# ********************************************************************
+def is_valid_mp4(filepath):
+    try:
+        with open(filepath, "rb") as f:
+            header = f.read(12)
+        return len(header) >= 8 and header[4:8] == b"ftyp"
+    except Exception:
+        return False
+
 
 # ********************************************************************
 # Background processing function
@@ -72,7 +96,7 @@ def run_processing(app, video_path, session_id):
 @upload_bp.route("/upload", methods=["POST"])
 @jwt_required()
 def upload_video():
-    from flask import current_app
+ 
 
     teacher_id = get_jwt_identity()
 
@@ -84,9 +108,18 @@ def upload_video():
     if file.filename == "":
         return jsonify({"error": "No file selected"}), 400
 
+    # Reject anything that isn't a .mp4 by extension
+    if not allowed_file(file.filename):
+        return jsonify({"error": "Only .mp4 files are allowed"}), 400
+
     # Save video file
     video_path = os.path.join(UPLOAD_FOLDER, "input.mp4")
     file.save(video_path)
+
+    # Reject files that pass the extension check but aren't actually MP4 content
+    if not is_valid_mp4(video_path):
+        os.remove(video_path)
+        return jsonify({"error": "Uploaded file is not a valid MP4 video"}), 400
 
     # Create a new session in database
     new_session = Session(
