@@ -43,7 +43,7 @@ def detect_faces_two_stage(frame):
         bbox = detection.location_data.relative_bounding_box
 
         # Convert to pixel coordinates
-        x1 = max(0, int(bbox.xmin * w) - 20)          # add padding
+        x1 = max(0, int(bbox.xmin * w) - 20)         
         y1 = max(0, int(bbox.ymin * h) - 20)          # add padding
         x2 = min(w, int((bbox.xmin + bbox.width) * w) + 20)
         y2 = min(h, int((bbox.ymin + bbox.height) * h) + 20)
