@@ -84,7 +84,7 @@ def _create_bar_chart_fig(categories, series):
     ax.spines['left'].set_color('#cbd5e1')
     ax.spines['bottom'].set_color('#cbd5e1')
 
-    ax.set_title("Engagement Breakdown (Bar Chart)", fontsize=12, fontweight='bold', color='#1a2340', pad=12)
+    ax.set_title("Attention Breakdown (Bar Chart)", fontsize=12, fontweight='bold', color='#1a2340', pad=12)
     plt.tight_layout()
     return fig
 
@@ -157,7 +157,7 @@ def render() -> None:
             tag="<span class='msi' style='font-size:20px;vertical-align:-3px;'>folder</span> History",
             tag_kind="gray",
             title="Analysis reports",
-            subtitle=("Access historical engagement data, live pie and bar chart analytics, "
+            subtitle=("Access historical attention data, live pie and bar chart analytics, "
                       "and behavioral insights from previous lecture sessions."),
         )
     with hdr_r:
@@ -167,7 +167,7 @@ def render() -> None:
                         padding:16px 20px;">
               <div style="font-size:0.62rem;font-weight:700;text-transform:uppercase;
                           letter-spacing:0.09em;color:#0ea5e9;margin-bottom:4px;">
-                <span class='msi' style='font-size:20px;vertical-align:-3px;'>trending_up</span> Average engagement</div>
+                <span class='msi' style='font-size:20px;vertical-align:-3px;'>trending_up</span> Average attention</div>
               <div style="font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;
                           color:#1a2340;">{total_avg}%</div>
             </div>
@@ -246,6 +246,45 @@ def render() -> None:
                 plt.close(fig_bar)
             else:
                 st.info("Bar chart data unavailable.")
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # -------------------------------
+    # AI Executive Summary Section
+    # -------------------------------
+    st.markdown("##### 📝 AI Executive Summary")
+    with st.container(border=True):
+        st.markdown(
+            "Automated insights and pedagogical recommendations generated from classroom attention metrics."
+        )
+
+        sum_key = f"_ai_summary_{chart_session_id}"
+        generate_clicked = st.button(
+            "✨ Generate AI Summary" if sum_key not in st.session_state else "🔄 Re-generate AI Summary",
+            key=f"_btn_gen_summary_{chart_session_id}"
+        )
+
+        if generate_clicked:
+            if token:
+                try:
+                    with st.spinner("Generating AI summary for teacher..."):
+                        res_sum = requests.get(
+                            f"{BASE_URL}/summarize/{chart_session_id}",
+                            headers={"Authorization": f"Bearer {token}"}
+                        )
+                        if res_sum.status_code == 200:
+                            st.session_state[sum_key] = res_sum.json()
+                        else:
+                            st.error("Failed to generate summary from server.")
+                except Exception as e:
+                    st.warning(f"Could not connect to backend summary service: {e}")
+
+        if sum_key in st.session_state:
+            ai_summary_data = st.session_state[sum_key]
+            summary_text = ai_summary_data.get("summary", "No summary available.")
+            st.markdown(summary_text)
+        else:
+            st.info("Click **Generate AI Summary** above to generate an attention report tailored for your session.")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
